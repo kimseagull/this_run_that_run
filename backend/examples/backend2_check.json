@@ -1,0 +1,35 @@
+{
+  "parts": {
+    "cpu": "c1",
+    "board": "b1",
+    "ram": "r1",
+    "gpu": "g1",
+    "ssd": "s1",
+    "psu": "p1",
+    "case": "k2",
+    "cooler": "f1"
+  },
+  "cables": [
+    "power",
+    "display",
+    "board_power",
+    "cpu_power",
+    "gpu_power",
+    "keyboard",
+    "mouse"
+  ],
+  "programs": [
+    "game"
+  ],
+  "budget": 2000000,
+  "existing_used_gb": 20,
+  "ai_claims": [
+    {
+      "part": "gpu",
+      "part_id": "g1",
+      "field": "vram",
+      "operator": "gte",
+      "expected": 8
+    }
+  ]
+}
