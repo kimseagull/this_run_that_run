@@ -1,0 +1,46 @@
+.budget-editor { margin: 0 0 26px; padding: 24px 26px 0; background: #eeece2; border: 1px solid #dedbd0; border-radius: 12px; }
+.budget-editor-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 18px; }
+.workspace-page .budget-editor h2 { margin: 0; font-size: 23px; }
+.budget-editor-heading p { font-size: 13px; color: var(--muted); margin: 0; }
+.budget-editor form { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.budget-editor form > label { font-size: 16px; font-weight: 700; }
+.budget-input-wrap { display: flex; gap: 10px; align-items: center; max-width: 240px; }
+.budget-input-wrap input { max-width: 180px; }
+.budget-input-wrap > span { flex-shrink: 0; font-size: 16px; }
+.budget-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.budget-presets button { min-height: 38px; padding: 7px 15px; font-size: 14px; border: 1px solid #c9c7bc; border-radius: 6px; background: var(--background); }
+.budget-presets button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #fcf3e9; font-weight: 700; }
+.budget-feedback { font-size: 13px; color: var(--success); min-height: 22px; margin: 8px 0; }
+.budget-summary { margin: 0 0 24px; padding: 20px 24px; border: 1px solid #d9d6c9; border-radius: 10px; background: #f1eee4; }
+.budget-editor > .budget-summary { margin: 0 -26px; border-width: 1px 0 0; border-radius: 0 0 12px 12px; background: #f8f6ef; }
+.budget-summary dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 0; }
+.budget-summary dt { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.budget-summary dd { margin: 0; font-weight: 700; font-size: clamp(17px,1.8vw,24px); overflow-wrap: anywhere; }
+.budget-summary > p { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+.budget-summary.budget-exceeded { border-color: #d8a69a; }
+.budget-filter { display: flex; gap: 9px; align-items: center; margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.workspace-page .budget-filter input { width: 18px; min-height: 18px; height: 18px; accent-color: var(--accent); }
+.product-list .demo-price { color: var(--accent); font-size: 14px; font-weight: 700; margin-top: 4px; }
+.projected-cost { background: #f4f1e8; padding: 14px 16px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
+.projected-cost p { margin: 4px 0; }
+.inspection-list .part-price { color: var(--accent); }
+.saved-pc-card .saved-budget { font-size: 13px; color: var(--accent); }
+@media (max-width:640px) {
+  .budget-editor { padding: 20px 18px 0; }
+  .workspace-page .budget-editor h2 { font-size: 21px; }
+  .budget-editor form { gap: 10px; }
+  .budget-editor form > label { width: 100%; }
+  .budget-input-wrap { max-width: none; flex: 1; }
+  .budget-input-wrap input { max-width: none; }
+  .budget-editor form .compact-primary { padding: 10px 14px; font-size: 15px; }
+  .budget-editor form .text-link { width: 100%; text-align: left; }
+  .budget-presets { gap: 6px; }
+  .budget-presets button { flex: 1; padding: 7px 10px; font-size: 13px; }
+  .budget-summary { padding: 18px; }
+  .budget-editor > .budget-summary { margin-left: -18px; margin-right: -18px; }
+  .budget-summary dl { grid-template-columns: 1fr; gap: 13px; }
+  .budget-summary dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .budget-summary dt { margin: 0; font-size: 12px; }
+  .budget-summary dd { font-size: 18px; text-align: right; }
+  .product-list .demo-price { font-size: 12px; }
+}
