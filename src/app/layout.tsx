@@ -5,6 +5,7 @@ import "./globals.css";
 import "./workshop.css";
 import "./budget.css";
 import "./assembly.css";
+import "./polish.css";
 
 export const metadata: Metadata = {
   title: "이돌저돌 | 나만의 컴퓨터 작업실",

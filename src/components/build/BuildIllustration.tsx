@@ -12,10 +12,10 @@ function PartGraphic({ kind, id }: { kind: PartKind; id: string }) {
   return <><rect x="87" y="489" width="220" height="66" rx="6" fill="#242922" /><text x="197" y="530" textAnchor="middle" fill="#e9e8e1" fontSize="23">POWER {part?.watts}W</text></>;
 }
 
-export function BuildIllustration({ parts, selected, activity }: { parts: Partial<Record<PartKind, string>>; selected?: PartKind | null; activity: AssemblyActivity | null }) {
+export function BuildIllustration({ parts, selected, activity, descriptionId }: { parts: Partial<Record<PartKind, string>>; selected?: PartKind | null; activity: AssemblyActivity | null; descriptionId?: string }) {
   const active = selected ?? activity?.kind;
   return (
-    <svg className="build-illustration" viewBox="0 0 560 620" role="img" aria-label="가상 컴퓨터 부품 장착 위치" aria-describedby="assembly-placement-description">
+    <svg className="build-illustration" viewBox="0 0 560 620" role="img" aria-label="가상 컴퓨터 부품 장착 위치" aria-describedby={descriptionId}>
       <rect x="58" y="18" width="444" height="580" rx="17" fill="#d9dbcf" stroke="#a0a893" strokeWidth="3" />
       {ASSEMBLY_ORDER.map((kind) => {
         const slot = SLOT_LAYOUT[kind];
