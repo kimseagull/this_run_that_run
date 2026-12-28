@@ -12,6 +12,6 @@ export function summarizeResults(rows: ReportRow[]) {
   const pieces = errors.map((row) => row.id === "connections" ? "영상 연결 1개 미완료" : `${row.title}: ${row.label}`);
   if (official.length) pieces.push(`공식 사양 ${official.length}개 확인 필요: ${official.map((row) => row.title).join(", ")}`);
   pieces.push(...other.map((row) => `${row.title}: ${row.label}`));
-  const next = errors[0] ?? official[0] ?? other[0] ?? null;
+  const next = errors[0] ?? null;
   return { text: pieces.join(" · ") || "현재 예시 검사 조건을 충족했어요", next, nextLabel: next ? NEXT_LABELS[next.id] ?? next.action : "", errors, official, other, ordered: [...errors, ...official, ...other, ...rows.filter((row) => row.status === "ok")] };
 }
