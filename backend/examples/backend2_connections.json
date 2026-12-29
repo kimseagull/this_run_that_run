@@ -1,0 +1,72 @@
+{
+  "parts": {
+    "cpu": "c1",
+    "board": "b1",
+    "ram": "r1",
+    "gpu": "g1",
+    "ssd": "s1",
+    "psu": "p1",
+    "case": "k2",
+    "cooler": "f1"
+  },
+  "cables": [
+    "power",
+    "display",
+    "board_power",
+    "cpu_power",
+    "gpu_power",
+    "keyboard",
+    "mouse"
+  ],
+  "programs": [
+    "game"
+  ],
+  "peripherals": {
+    "screen": "monitor",
+    "keys": "keyboard"
+  },
+  "connections": [
+    {
+      "source": "outlet",
+      "source_port": "ac",
+      "target": "psu",
+      "target_port": "ac",
+      "cable": "ac"
+    },
+    {
+      "source": "psu",
+      "source_port": "atx",
+      "target": "board",
+      "target_port": "atx",
+      "cable": "atx24"
+    },
+    {
+      "source": "psu",
+      "source_port": "eps",
+      "target": "board",
+      "target_port": "eps",
+      "cable": "eps8"
+    },
+    {
+      "source": "psu",
+      "source_port": "pcie1",
+      "target": "gpu",
+      "target_port": "pcie1",
+      "cable": "pcie8"
+    },
+    {
+      "source": "gpu",
+      "source_port": "hdmi",
+      "target": "screen",
+      "target_port": "hdmi",
+      "cable": "hdmi"
+    },
+    {
+      "source": "board",
+      "source_port": "usb1",
+      "target": "keys",
+      "target_port": "usb",
+      "cable": "usb-a"
+    }
+  ]
+}

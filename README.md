@@ -2,7 +2,7 @@
 
 **이거 돌아감? 저거 돌아감!** 컴퓨터를 사기 전에 부품을 고르고, 가상으로 조립하고, 모니터 연결과 프로그램 설치 계획까지 확인하는 웹 서비스입니다.
 
-현재 `feature/frontend`에는 Next.js App Router · React · TypeScript · Tailwind CSS · Zustand 기반의 프론트엔드 체험 흐름을 구현했습니다. 제품·가격·호환성·프로그램 요구 사양은 **로컬 예시 데이터**입니다. 실제 AI 추천이나 하드웨어 진단 결과가 아닙니다.
+현재 `feature/frontend`에는 Next.js App Router · React · TypeScript · Tailwind CSS · Zustand 기반의 프론트엔드와, 팀원의 `feature/backend`에서 가져온 FastAPI 백엔드가 함께 있습니다. **코드 병합을 완료했으며 화면의 API 호출 연결은 후속 작업입니다.** 두 구현의 제품·가격·호환성·프로그램 요구 사양은 예시 데이터이며 실제 하드웨어 진단 결과가 아닙니다.
 
 ## 로컬 실행
 
@@ -13,6 +13,35 @@ npm run dev
 ```
 
 터미널에 표시된 Local 주소로 접속합니다. 기본 주소는 [http://127.0.0.1:3000](http://127.0.0.1:3000)이며, 사용 중인 포트가 있으면 3001 등으로 바뀔 수 있습니다. VS Code에서는 터미널 → 새 터미널을 선택합니다.
+
+### 백엔드 실행 — 별도 터미널
+
+Python 3.11 이상이 필요합니다. 프론트엔드 서버를 실행한 상태에서 별도 터미널을 엽니다.
+
+```powershell
+cd C:\idoljeodol\backend
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+$env:CORS_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,http://127.0.0.1:3001,http://127.0.0.1:3100"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+기본 주소는 [http://127.0.0.1:8000](http://127.0.0.1:8000), API 문서는 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)입니다. 프론트엔드 주소가 다르면 `CORS_ORIGINS`를 실제 origin에 맞춥니다. `.env`의 `GENRANK_API_KEY`는 본인의 키로 설정하며 업로드하지 않습니다. 키 없이도 카탈로그·예시 구성 검사·저장 테스트를 실행할 수 있습니다.
+
+### 가져온 백엔드 기능
+
+| API | 역할 |
+| --- | --- |
+| `GET /health`, `GET /api/catalog`, `GET /api/ports` | 상태·예시 부품/프로그램 카탈로그·포트 규격 |
+| `POST /api/check` | 예시 호환성·전력·연결·프로그램·저장공간·예산 검사 |
+| `GET /api/recommend`, `POST /api/alternatives` | 예산 기준 구성·대체 구성 탐색 |
+| `POST /api/compare-ai` | 입력한 구조화 주장과 예시 사양 비교 |
+| `GET /api/genrank` | GenRank 카테고리 검색 프록시. 서버 키 필요 |
+| `POST /api/builds`, `GET /api/builds/{token}` | SQLite 구성 저장·조회 |
+| `GET /api/builds/{token}/result`, `GET /api/builds/{token}/image` | 저장한 검사 스냅샷·SVG 이미지 |
+
+백엔드 구현은 [백엔드 실행 문서](backend/README.md), 확장된 요청·응답과 예제는 [백엔드 2 문서](backend/README_BACKEND2.md)를 참고하세요. 외부 GenRank 실호출과 실제 제품 사양의 정확성은 이번 병합 검증에 포함하지 않았습니다.
 
 ## 현재 구현한 기능
 
@@ -36,12 +65,16 @@ npm run dev
 
 ### 1. 백엔드 연동 계약 합의
 
+- [x] 팀원의 백엔드 구현(`feature/backend`, `3fe6bc1`)을 `backend/`로 가져왔습니다.
 - [ ] 백엔드 담당자와 제품·추천·출처·검사 응답의 필드 및 오류 형식을 합의합니다.
+- [ ] 프론트의 `cpu-a` 등 ID와 백엔드의 `c1` 등 카탈로그 ID, 프로그램 ID 및 용량 필드를 맞춥니다. 기존 브라우저 저장 자료의 변환 방식도 정합니다.
+- [ ] 프론트의 본체 7종과 백엔드의 쿨러 포함 8종, 모니터 영상 연결 UI와 백엔드 전원·포트 연결 입력의 범위를 합의합니다. 화면에서 받지 않은 연결을 완료했다고 임의 전송하지 않습니다.
+- [ ] 별도 FastAPI 서버 주소/CORS 및 프론트 API 호출 계층을 연결합니다. 현재 화면은 로컬 예시 상태로 동작합니다.
 - [ ] GenRank 질문·AI 답변·카테고리·브랜드와 부품 후보를 연결할 기준을 정합니다. GenRank 순위를 제품 호환성 판정으로 취급하지 않습니다.
 - [ ] 실제 호출할 API 경로, 인증·캐시·갱신·호출 제한 정책을 확인하고 문서화합니다.
 - [ ] API 키는 서버에서 관리하고 프론트엔드 번들과 저장소에 포함하지 않습니다.
 
-현재 연결한 실제 GenRank API 경로는 **없습니다**. `src/lib/demo-data.ts`, `demo-workshop.ts`의 타입은 프론트엔드 예시 모델이며 공통 API 계약이 아닙니다. `src/app/api`와 `src/lib/server`는 백엔드 담당 영역입니다.
+현재 프론트엔드가 호출하는 실제 GenRank API 경로는 **없습니다**. 가져온 백엔드에는 `/api/genrank`가 외부 `https://www.genrank.com/api/v2/categories`를 호출하는 구현이 있으며, 실키를 이용한 응답 검증은 별도입니다. `src/lib/demo-data.ts`, `demo-workshop.ts`는 프론트 예시 모델이고 `backend/app/schemas.py`는 백엔드 초안이므로 공통 계약을 맞춘 뒤 연결해야 합니다.
 
 ### 2. 실제 제품·가격·공식 사양 연결
 
@@ -84,3 +117,10 @@ npm run build
 현재 26개 테스트가 예시 호환성·공간 계산·저장 복원·예산·결과 우선순위를 검증합니다. PC/모바일 브라우저에서 조립·연결·부팅·설치·저장 흐름, 접이식 검사 상세와 사양 바로가기를 확인했습니다.
 
 상세 구현 내용과 검증 범위는 [로컬 개발 문서](docs/LOCAL_DEVELOPMENT.md)를 참고하세요.
+
+백엔드 테스트는 `backend` 폴더에서 실행합니다. 테스트용 SQLite DB·가상환경·API 키는 Git에 포함하지 않습니다.
+
+```powershell
+cd C:\idoljeodol\backend
+.\.venv\Scripts\python.exe -m pytest -q
+```
