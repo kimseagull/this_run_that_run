@@ -1,0 +1,161 @@
+{
+  "errors": [],
+  "missing_cables": [],
+  "boot": true,
+  "watts": 275,
+  "required_watts": 344,
+  "price": 1050000,
+  "ram": 32,
+  "vram": 8,
+  "disk": 512,
+  "used": 180,
+  "remaining": 332,
+  "programs": [
+    {
+      "id": "game",
+      "name": "예시 게임",
+      "runnable": true,
+      "shortages": [],
+      "minimum_met": true,
+      "recommended_met": false,
+      "recommended_shortages": [
+        "vram",
+        "cpu",
+        "gpu"
+      ],
+      "minimum_checks": {
+        "ram": {
+          "actual": 32,
+          "required": 16,
+          "passed": true
+        },
+        "vram": {
+          "actual": 8,
+          "required": 8,
+          "passed": true
+        },
+        "cpu": {
+          "actual": 100,
+          "required": 100,
+          "passed": true
+        },
+        "gpu": {
+          "actual": 100,
+          "required": 100,
+          "passed": true
+        }
+      },
+      "recommended_checks": {
+        "ram": {
+          "actual": 32,
+          "required": 32,
+          "passed": true
+        },
+        "vram": {
+          "actual": 8,
+          "required": 12,
+          "passed": false
+        },
+        "cpu": {
+          "actual": 100,
+          "required": 150,
+          "passed": false
+        },
+        "gpu": {
+          "actual": 100,
+          "required": 150,
+          "passed": false
+        }
+      },
+      "installed": true,
+      "storage_required_gb": 100,
+      "free_before_gb": 432,
+      "free_after_gb": 332,
+      "reason_codes": []
+    }
+  ],
+  "status": "pass",
+  "hardware_issues": [],
+  "hardware_compatible": true,
+  "cable_validation": {
+    "mode": "legacy",
+    "missing": [],
+    "issues": [],
+    "links": [],
+    "note": "기존 ID 연결 표시만 검사. 포트 검증은 connections 사용."
+  },
+  "power": {
+    "status": "pass",
+    "components_watts": {
+      "cpu": 65,
+      "board": 40,
+      "ram": 10,
+      "gpu": 150,
+      "ssd": 5,
+      "cooler": 5
+    },
+    "estimated_watts": 275,
+    "margin_percent": 25,
+    "required_watts": 344,
+    "psu_watts": 500,
+    "headroom_watts": 225
+  },
+  "storage": {
+    "capacity_gb": 512,
+    "os_gb": 40,
+    "existing_used_gb": 40,
+    "requested_gb": 180,
+    "projected_remaining_gb": 332,
+    "free_after_install_gb": 332,
+    "fits_all": true
+  },
+  "actual_specs": {
+    "ram": 32,
+    "vram": 8,
+    "cpu": 100,
+    "gpu": 100
+  },
+  "selected_parts": {
+    "cpu": {
+      "id": "c1",
+      "name": "예시 CPU A"
+    },
+    "board": {
+      "id": "b1",
+      "name": "예시 보드 A"
+    },
+    "ram": {
+      "id": "r1",
+      "name": "예시 DDR5 32GB"
+    },
+    "gpu": {
+      "id": "g1",
+      "name": "예시 GPU 8GB"
+    },
+    "ssd": {
+      "id": "s1",
+      "name": "예시 SSD 512GB"
+    },
+    "psu": {
+      "id": "p1",
+      "name": "예시 파워 500W"
+    },
+    "case": {
+      "id": "k2",
+      "name": "예시 대형 케이스"
+    },
+    "cooler": {
+      "id": "f1",
+      "name": "예시 쿨러"
+    }
+  },
+  "budget": {
+    "limit": 2000000,
+    "total": 1050000,
+    "within_budget": true,
+    "remaining": 950000
+  },
+  "ai_verification": [],
+  "ai_verification_status": "not_requested",
+  "data_notice": "현재 기본 카탈로그 및 확장 자료는 시연용 가상 사양입니다. 실제 부팅과 성능을 보증하지 않습니다."
+}

@@ -34,9 +34,19 @@ def test_save_load(tmp_path,monkeypatch):
     assert client.get('/api/builds/not-found').status_code==404
 
 def test_no_key(monkeypatch):
+    from app.services import genrank_client
     monkeypatch.delenv('GENRANK_API_KEY',raising=False)
+    monkeypatch.setattr(genrank_client,'get_key',lambda:'')
     assert client.get('/api/genrank').status_code==503
 
 def test_cors():
     r=client.options('/api/check',headers={'Origin':'http://localhost:5173','Access-Control-Request-Method':'POST'})
     assert r.headers['access-control-allow-origin']=='http://localhost:5173'
+
+def test_frontend_cors_defaults():
+    for origin in ['http://127.0.0.1:3000','http://127.0.0.1:3001','http://127.0.0.1:3100']:
+        r=client.options('/api/check',headers={'Origin':origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'})
+        assert r.status_code==200
+        assert r.headers['access-control-allow-origin']==origin
+    denied=client.options('/api/check',headers={'Origin':'https://unrelated.invalid','Access-Control-Request-Method':'POST'})
+    assert 'access-control-allow-origin' not in denied.headers

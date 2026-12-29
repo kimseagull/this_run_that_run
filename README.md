@@ -2,7 +2,7 @@
 
 **이거 돌아감? 저거 돌아감!** 컴퓨터를 사기 전에 부품을 고르고, 가상으로 조립하고, 모니터 연결과 프로그램 설치 계획까지 확인하는 웹 서비스입니다.
 
-현재 `feature/frontend`에는 Next.js App Router · React · TypeScript · Tailwind CSS · Zustand 기반의 프론트엔드 체험 흐름을 구현했습니다. 제품·가격·호환성·프로그램 요구 사양은 **로컬 예시 데이터**입니다. 실제 AI 추천이나 하드웨어 진단 결과가 아닙니다.
+현재 `integration-test`에는 Next.js·React·TypeScript·Zustand 프론트엔드와 FastAPI 백엔드를 연결했습니다. 화면에서 카탈로그·포트·예산 추천·구성 검사·서버 저장/불러오기·공유 이미지 API를 호출합니다. **서버 카탈로그 자체는 시연용 자료**이며 실제 제품 사양이나 성능 측정 결과는 아닙니다. GenRank 조회는 별도 서버 키가 필요합니다.
 
 ## 로컬 실행
 
@@ -14,34 +14,74 @@ npm run dev
 
 터미널에 표시된 Local 주소로 접속합니다. 기본 주소는 [http://127.0.0.1:3000](http://127.0.0.1:3000)이며, 사용 중인 포트가 있으면 3001 등으로 바뀔 수 있습니다. VS Code에서는 터미널 → 새 터미널을 선택합니다.
 
+프론트의 기본 백엔드 주소는 `http://127.0.0.1:8000`입니다. 다른 서버를 사용할 때만 루트 `.env.local`에 `NEXT_PUBLIC_BACKEND_URL`을 설정하고 Next.js를 재시작합니다. GenRank 키를 `NEXT_PUBLIC_` 변수나 브라우저 코드에 넣지 마세요.
+
+### 백엔드 실행 — 별도 터미널
+
+Python 3.11 이상이 필요합니다. 프론트엔드 서버를 실행한 상태에서 별도 터미널을 엽니다.
+
+```powershell
+cd C:\idoljeodol\backend
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+$env:CORS_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,http://127.0.0.1:3001,http://127.0.0.1:3100"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+기본 주소는 [http://127.0.0.1:8000](http://127.0.0.1:8000), API 문서는 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)입니다. 프론트엔드 주소가 다르면 `CORS_ORIGINS`를 실제 origin에 맞춥니다. `.env`의 `GENRANK_API_KEY`는 본인의 키로 설정하며 업로드하지 않습니다. 키 없이도 카탈로그·예시 구성 검사·저장 테스트를 실행할 수 있습니다.
+
+### 가져온 백엔드 기능
+
+| API | 역할 |
+| --- | --- |
+| `GET /health`, `GET /api/catalog`, `GET /api/ports` | 상태·예시 부품/프로그램 카탈로그·포트 규격 |
+| `POST /api/check` | 예시 호환성·전력·연결·프로그램·저장공간·예산 검사 |
+| `GET /api/recommend`, `POST /api/alternatives` | 예산 기준 구성·대체 구성 탐색 |
+| `POST /api/compare-ai` | 입력한 구조화 주장과 예시 사양 비교 |
+| `GET /api/genrank` | GenRank 카테고리 검색 프록시. 서버 키 필요 |
+| `GET /api/genrank/categories/{key}/questions` | 선택 카테고리의 질문 목록 |
+| `GET /api/genrank/questions/{slug}/results` | 선택 질문의 AI별 답변·언급 브랜드·인용 출처·측정 주 |
+| `POST /api/builds`, `GET /api/builds/{token}` | SQLite 구성 저장·조회 |
+| `GET /api/builds/{token}/result`, `GET /api/builds/{token}/image` | 저장한 검사 스냅샷·SVG 이미지 |
+
+백엔드 구현은 [백엔드 실행 문서](backend/README.md), 확장된 요청·응답과 예제는 [백엔드 2 문서](backend/README_BACKEND2.md)를 참고하세요. 외부 GenRank 실호출과 실제 제품 사양의 정확성은 이번 병합 검증에 포함하지 않았습니다.
+
 ## 현재 구현한 기능
 
 | 화면 | 경로 | 구현 내용 |
 | --- | --- | --- |
 | 메인 | `/` | 서비스 소개와 작업실 진입 |
-| AI 추천 | `/recommendations` | 용도·검색·부품·예산 필터, 예시 추천 근거, 구성에 추가 |
-| 가상 조립 | `/build` | 7종 부품 선택·제거, 장착 위치·연출, 완료 상태 복원, 모바일 하단 선택 패널 |
+| AI 추천 | `/recommendations` | GenRank 카테고리→질문→AI별 답변 조회, 별도의 서버 예산 추천·구성 적용 |
+| 가상 조립 | `/build` | 서버 카탈로그 8종(쿨러 포함), 장착 위치·연출, 기본 배선 가정 직접 확인, 모바일 하단 선택 패널 |
 | 기기 연결 | `/desk` | HDMI·DP·USB-C 구분, 영상 포트·케이블 검사, 연결·가상 부팅 연출 |
 | 데스크톱 | `/desktop` | 프로그램 가상 설치·제거, 저장공간 계산, 선택 구성 사양 보기 |
-| 종합 결과 | `/results` | 구성 그림·이름·예산 요약, 실제 수정 항목의 다음 행동, 접이식 검사 상세, 저장·PNG 내보내기 |
-| 내 컴퓨터 | `/my-pc` | 같은 브라우저에 저장한 구성 불러오기·이름 변경·복제·삭제 |
+| 종합 결과 | `/results` | 서버 검사 결과·구성 그림·예산·수정 행동, 서버 저장·SVG 이미지 내려받기 |
+| 내 컴퓨터 | `/my-pc` | 서버 공유 ID로 불러오기, 로컬 저장 목록, 이전 로컬 자료 JSON 백업 |
 
-- 예산 합계는 본체 부품 7종의 예시 가격 기준입니다. 미선택 부품과 주변기기·프로그램·배송비는 포함하지 않습니다.
+- 예산은 서버 카탈로그의 본체 8종 기준입니다. 미선택 부품·주변기기·배송비는 포함하지 않습니다.
 - 조립 완료는 부품 장착 상태입니다. 실제 호환성이나 프로그램 실행 가능 여부의 보증이 아닙니다.
 - 실제 수정이 필요한 오류만 결과 상단의 다음 행동으로 표시합니다. 공식 사양 미확인은 검사 상세의 사양 안내로 확인합니다.
-- 구성은 브라우저 로컬 저장소에 보관합니다. 계정·서버 동기화는 없으며 브라우저 데이터를 지우면 기록도 삭제됩니다.
+- 부품·포트 연결·설치 계획은 `/api/builds`로 서버에 저장합니다. 이름·공유 ID 목록은 브라우저에 보관하며 로그인 기반 개인 보관함이 아닙니다. 서버 목록 조회·이름 변경·삭제 API가 없어 해당 서버 기능은 제공하지 않습니다.
+- 이전 로컬 예시 자료는 기존 키 `idoljeodol-workspace-v1`에 보존하며 새 API 작업 상태는 `idoljeodol-api-workspace-v1`에 분리합니다. 기존 ID를 비슷한 서버 부품에 자동 매핑하지 않습니다.
 - 설치·부팅은 시뮬레이션입니다. 실제 프로그램 다운로드·실행이나 컴퓨터 스캔은 하지 않습니다.
 
 ## 앞으로 할 작업 — 우선순위
 
 ### 1. 백엔드 연동 계약 합의
 
+- [x] 팀원의 백엔드 구현(`feature/backend`, `3fe6bc1`)을 `backend/`로 가져왔습니다.
 - [ ] 백엔드 담당자와 제품·추천·출처·검사 응답의 필드 및 오류 형식을 합의합니다.
+- [x] 서버에서 받은 부품·프로그램 ID와 예시 가격을 그대로 사용합니다. 이전 로컬 ID는 자동 변환하지 않습니다.
+- [x] 쿨러 포함 8종으로 선택 항목을 통일했습니다. 내부 배선은 사용자가 가상 기본 배선 완료 가정을 확인했을 때만 서버 포트 형식으로 전송합니다.
+- [x] FastAPI 주소·CORS·프론트 호출 계층과 서버 검사 결과를 연결했습니다.
 - [ ] GenRank 질문·AI 답변·카테고리·브랜드와 부품 후보를 연결할 기준을 정합니다. GenRank 순위를 제품 호환성 판정으로 취급하지 않습니다.
 - [ ] 실제 호출할 API 경로, 인증·캐시·갱신·호출 제한 정책을 확인하고 문서화합니다.
 - [ ] API 키는 서버에서 관리하고 프론트엔드 번들과 저장소에 포함하지 않습니다.
 
-현재 연결한 실제 GenRank API 경로는 **없습니다**. `src/lib/demo-data.ts`, `demo-workshop.ts`의 타입은 프론트엔드 예시 모델이며 공통 API 계약이 아닙니다. `src/app/api`와 `src/lib/server`는 백엔드 담당 영역입니다.
+API 입력은 `backend/app/schemas.py`, 카탈로그는 `/api/catalog`, 포트는 `/api/ports`가 기준입니다. 프론트 어댑터는 `src/lib/workshop-api.ts`, 실제 화면은 `src/components/api/`, 상태 관리는 `src/stores/api-workspace.ts`에 있습니다. 기존 `demo-*`와 예전 화면 컴포넌트는 과거 로컬 자료·회귀 테스트용이며 현재 작업실 라우트의 API 장애 대체 데이터로 사용하지 않습니다.
+
+GenRank는 백엔드가 공식 [API v2 문서](https://www.genrank.com/data/api)의 `/categories`, `/categories/{key}/questions`, `/questions/{slug}/results`를 호출합니다. 응답의 질문 ID·모델·측정 주·원문을 표시하며 브랜드 이름을 서버 예시 부품에 임의로 연결하지 않습니다. 키 미설정·인증 실패·조회 한도·응답 형식 오류는 성공 데이터로 바꾸지 않습니다. 키가 없다면 팀원이 실행한 서버의 주소를 사용하거나 이 컴퓨터의 `backend/.env`에 직접 설정해야 합니다. 실키를 이용한 AI 응답 검증은 별도입니다.
 
 ### 2. 실제 제품·가격·공식 사양 연결
 
@@ -81,6 +121,14 @@ npm test
 npm run build
 ```
 
-현재 26개 테스트가 예시 호환성·공간 계산·저장 복원·예산·결과 우선순위를 검증합니다. PC/모바일 브라우저에서 조립·연결·부팅·설치·저장 흐름, 접이식 검사 상세와 사양 바로가기를 확인했습니다.
+기존 26개 로컬 모델 테스트와 API 응답 파싱·배선 명시 동의·ID 불일치 거부·비동기 결과 순서·서버 장애 회귀 테스트를 함께 실행합니다. 브라우저에서는 실제 8000번 API 요청을 기록해 추천→조립→연결→부팅→설치→저장/불러오기→SVG를 확인합니다. 키가 없는 GenRank는 503 상태까지만 실서버 확인하며, 성공 응답 UI와 프록시 형식은 격리된 테스트 데이터로 별도 검증합니다.
 
 상세 구현 내용과 검증 범위는 [로컬 개발 문서](docs/LOCAL_DEVELOPMENT.md)를 참고하세요.
+이번 합병본의 형식 차이·통일 기준·자동 변환하지 않는 항목은 [API 통합 문서](docs/API_INTEGRATION.md)에 정리했습니다.
+
+백엔드 테스트는 `backend` 폴더에서 실행합니다. 테스트용 SQLite DB·가상환경·API 키는 Git에 포함하지 않습니다.
+
+```powershell
+cd C:\idoljeodol\backend
+.\.venv\Scripts\python.exe -m pytest -q
+```

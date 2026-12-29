@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
-import { WorkspaceProvider } from "@/components/layout/WorkspaceProvider";
+import { ApiProvider } from "@/components/api/ApiProvider";
 import "./globals.css";
 import "./workshop.css";
 import "./budget.css";
 import "./assembly.css";
 import "./polish.css";
+import "./api.css";
 
 export const metadata: Metadata = {
   title: "이돌저돌 | 나만의 컴퓨터 작업실",
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a className="skip-link" href="#main">본문으로 바로가기</a>
         <Header />
-        <WorkspaceProvider>{children}</WorkspaceProvider>
+        <ApiProvider>{children}</ApiProvider>
       </body>
     </html>
   );

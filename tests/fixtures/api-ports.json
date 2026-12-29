@@ -1,0 +1,269 @@
+{
+  "parts": {
+    "p1": {
+      "ac": {
+        "connector": "AC",
+        "direction": "in",
+        "protocol": "AC"
+      },
+      "atx": {
+        "connector": "ATX24",
+        "direction": "out",
+        "protocol": "ATX24"
+      },
+      "eps": {
+        "connector": "EPS8",
+        "direction": "out",
+        "protocol": "EPS8"
+      },
+      "pcie1": {
+        "connector": "PCIE8",
+        "direction": "out",
+        "protocol": "PCIE8"
+      }
+    },
+    "p2": {
+      "ac": {
+        "connector": "AC",
+        "direction": "in",
+        "protocol": "AC"
+      },
+      "atx": {
+        "connector": "ATX24",
+        "direction": "out",
+        "protocol": "ATX24"
+      },
+      "eps": {
+        "connector": "EPS8",
+        "direction": "out",
+        "protocol": "EPS8"
+      },
+      "pcie1": {
+        "connector": "PCIE8",
+        "direction": "out",
+        "protocol": "PCIE8"
+      },
+      "pcie2": {
+        "connector": "PCIE8",
+        "direction": "out",
+        "protocol": "PCIE8"
+      }
+    },
+    "b1": {
+      "atx": {
+        "connector": "ATX24",
+        "direction": "in",
+        "protocol": "ATX24"
+      },
+      "eps": {
+        "connector": "EPS8",
+        "direction": "in",
+        "protocol": "EPS8"
+      },
+      "usb1": {
+        "connector": "USBA",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      },
+      "usb2": {
+        "connector": "USBA",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      },
+      "usbc": {
+        "connector": "USBC",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      }
+    },
+    "b2": {
+      "atx": {
+        "connector": "ATX24",
+        "direction": "in",
+        "protocol": "ATX24"
+      },
+      "eps": {
+        "connector": "EPS8",
+        "direction": "in",
+        "protocol": "EPS8"
+      },
+      "usb1": {
+        "connector": "USBA",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      },
+      "usb2": {
+        "connector": "USBA",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      }
+    },
+    "g1": {
+      "pcie1": {
+        "connector": "PCIE8",
+        "direction": "in",
+        "protocol": "PCIE8"
+      },
+      "hdmi": {
+        "connector": "HDMI",
+        "direction": "out",
+        "protocol": "VIDEO"
+      },
+      "dp": {
+        "connector": "DP",
+        "direction": "out",
+        "protocol": "VIDEO"
+      }
+    },
+    "g2": {
+      "pcie1": {
+        "connector": "PCIE8",
+        "direction": "in",
+        "protocol": "PCIE8"
+      },
+      "pcie2": {
+        "connector": "PCIE8",
+        "direction": "in",
+        "protocol": "PCIE8"
+      },
+      "hdmi": {
+        "connector": "HDMI",
+        "direction": "out",
+        "protocol": "VIDEO"
+      },
+      "dp": {
+        "connector": "DP",
+        "direction": "out",
+        "protocol": "VIDEO"
+      }
+    }
+  },
+  "peripherals": {
+    "monitor": {
+      "hdmi": {
+        "connector": "HDMI",
+        "direction": "in",
+        "protocol": "VIDEO"
+      },
+      "dp": {
+        "connector": "DP",
+        "direction": "in",
+        "protocol": "VIDEO"
+      }
+    },
+    "keyboard": {
+      "usb": {
+        "connector": "USBA",
+        "direction": "in",
+        "protocol": "USB_DATA"
+      }
+    },
+    "mouse": {
+      "usb": {
+        "connector": "USBA",
+        "direction": "in",
+        "protocol": "USB_DATA"
+      }
+    },
+    "hub": {
+      "upstream": {
+        "connector": "USBC",
+        "direction": "in",
+        "protocol": "USB_DATA"
+      },
+      "usb1": {
+        "connector": "USBA",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      },
+      "usb2": {
+        "connector": "USBA",
+        "direction": "out",
+        "protocol": "USB_DATA"
+      }
+    },
+    "charger": {
+      "usb": {
+        "connector": "USBC",
+        "direction": "out",
+        "protocol": "USB_POWER"
+      }
+    },
+    "phone": {
+      "usb": {
+        "connector": "USBC",
+        "direction": "in",
+        "protocol": "USB_POWER"
+      }
+    }
+  },
+  "outlet": {
+    "ac": {
+      "connector": "AC",
+      "direction": "out",
+      "protocol": "AC"
+    }
+  },
+  "cables": {
+    "ac": {
+      "source_connector": "AC",
+      "target_connector": "AC",
+      "protocol": "AC"
+    },
+    "atx24": {
+      "source_connector": "ATX24",
+      "target_connector": "ATX24",
+      "protocol": "ATX24"
+    },
+    "eps8": {
+      "source_connector": "EPS8",
+      "target_connector": "EPS8",
+      "protocol": "EPS8"
+    },
+    "pcie8": {
+      "source_connector": "PCIE8",
+      "target_connector": "PCIE8",
+      "protocol": "PCIE8"
+    },
+    "hdmi": {
+      "source_connector": "HDMI",
+      "target_connector": "HDMI",
+      "protocol": "VIDEO"
+    },
+    "dp": {
+      "source_connector": "DP",
+      "target_connector": "DP",
+      "protocol": "VIDEO"
+    },
+    "usb-a": {
+      "source_connector": "USBA",
+      "target_connector": "USBA",
+      "protocol": "USB_DATA"
+    },
+    "usb-c-data": {
+      "source_connector": "USBC",
+      "target_connector": "USBC",
+      "protocol": "USB_DATA"
+    },
+    "usb-c-charge": {
+      "source_connector": "USBC",
+      "target_connector": "USBC",
+      "protocol": "USB_POWER"
+    }
+  },
+  "recommended_requirements": {
+    "game": {
+      "ram": 32,
+      "vram": 12,
+      "cpu": 150,
+      "gpu": 150
+    },
+    "edit": {
+      "ram": 32,
+      "vram": 16,
+      "cpu": 150,
+      "gpu": 180
+    }
+  },
+  "data_notice": "시연용 가상 포트/요구사양"
+}
