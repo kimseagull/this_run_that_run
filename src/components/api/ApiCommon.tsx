@@ -75,7 +75,7 @@ export function ApiFrame({
   );
 }
 export function ApiBudget() {
-  const { current, catalog, patch, busy } = useApiWorkspace();
+  const { current, catalog } = useApiWorkspace();
   const selected =
     catalog?.parts.filter((p) => current.parts[p.kind] === p.id) ?? [];
   const total = selected.reduce((sum, p) => sum + p.price, 0);
@@ -104,38 +104,7 @@ export function ApiBudget() {
         )}
       </dl>
       <details className="budget-assumptions">
-        <summary>예산 변경 · 계산 범위</summary>
-        <label>
-          예산 (만원)
-          <input
-            aria-label="내 예산"
-            type="number"
-            min="1"
-            max="10000"
-            step="1"
-            disabled={busy}
-            value={current.budget === null ? "" : current.budget / 10000}
-            onChange={(e) => {
-              const v = e.target.valueAsNumber;
-              if (Number.isInteger(v) && v >= 1 && v <= 10000)
-                patch({ budget: v * 10000 });
-            }}
-          />
-        </label>
-        <div className="budget-presets">
-          {[50, 100, 150, 200].map((v) => (
-            <button
-              key={v}
-              disabled={busy}
-              onClick={() => patch({ budget: v * 10000 })}
-            >
-              {v}만원
-            </button>
-          ))}
-          <button disabled={busy} onClick={() => patch({ budget: null })}>
-            제한 해제
-          </button>
-        </div>
+        <summary>예시 가격 · 계산 범위</summary>
         <p>
           서버 예시 가격 기준, 쿨러 포함 본체 8종입니다. 미선택
           부품·주변기기·배송비는 제외합니다.
