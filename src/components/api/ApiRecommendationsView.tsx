@@ -11,7 +11,8 @@ import {
   partSummary,
   type ApiKind,
 } from "@/lib/workshop-api";
-import { ApiBudget, ApiFrame, ApiPartIcon } from "./ApiCommon";
+import { ApiFrame, ApiPartIcon } from "./ApiCommon";
+import { ApiBudgetEditor } from "./ApiBudgetEditor";
 import { GenRankPanel } from "./GenRankPanel";
 
 export function ApiRecommendationsView() {
@@ -76,9 +77,8 @@ export function ApiRecommendationsView() {
     ) ?? [];
   const product = products.find((p) => p.id === selected) ?? products[0];
   return (
-    <ApiFrame title="AI 추천과 예산 구성 확인" kind="recommendations">
-      <GenRankPanel />
-      <ApiBudget />
+    <ApiFrame title="AI는 어떤 컴퓨터를 추천했을까?" kind="recommendations">
+      <ApiBudgetEditor />
       <p className="fine-print">
         예산 미설정 시 200만원 기준입니다. 추천은 서버 예시 사양 점수·가격으로
         계산하며 GenRank AI 추천과는 구분합니다.
@@ -175,6 +175,7 @@ export function ApiRecommendationsView() {
           </p>
         </aside>
       </div>
+      <GenRankPanel />
     </ApiFrame>
   );
 }
