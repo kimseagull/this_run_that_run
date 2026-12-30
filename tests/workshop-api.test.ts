@@ -3,6 +3,8 @@ import catalogJson from "./fixtures/api-catalog.json";
 import portsJson from "./fixtures/api-ports.json";
 import reportJson from "./fixtures/api-report.json";
 import {
+  API_KINDS,
+  selectableParts,
   apiRequest,
   emptyLive,
   parseCatalog,
@@ -148,4 +150,28 @@ it("실제 모델 보드의 두 EPS 연결을 생성한다", () => {
   ports.parts.p2.eps2 = ports.parts.p2.eps;
   const build = toApiBuild({...emptyLive(), parts:{board:"b1",psu:"p2"},wired:true},ports);
   expect(build.connections.filter(c=>c.cable==="eps8").map(c=>c.target_port)).toEqual(["eps","eps2"]);
+});
+
+
+it("8개 부품 선택창은 실제 모델만 제공하고 기존 예시 구성은 복원한다", () => {
+  const catalog = parseCatalog(catalogJson);
+  const oldParts = [...catalog.parts];
+  const referenceParts = API_KINDS.map((kind) => ({
+    ...oldParts.find((p) => p.kind === kind)!,
+    id: `ref-test-${kind}`,
+    specs: { catalog_type: "reference" },
+  }));
+  const combined = { ...catalog, parts: [...oldParts, ...referenceParts] };
+  for (const kind of API_KINDS) {
+    expect(selectableParts(combined, kind)).toEqual(
+      referenceParts.filter((p) => p.kind === kind),
+    );
+    expect(selectableParts(catalog, kind)).toEqual([]);
+    expect(selectableParts(null, kind)).toEqual([]);
+  }
+  const parts = Object.fromEntries(API_KINDS.map((kind) => [
+    kind, oldParts.find((p) => p.kind === kind)!.id,
+  ]));
+  expect(restoreLive({ ...emptyLive(), parts }, combined).parts).toEqual(parts);
+  expect(combined.parts).toEqual([...oldParts, ...referenceParts]);
 });
