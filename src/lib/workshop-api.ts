@@ -407,6 +407,10 @@ export async function checkApi(
 export function isReferencePart(part: ApiPart): boolean {
   return part.specs.catalog_type === "reference";
 }
+// Keep legacy parts in the full catalog for saved builds, but do not offer them for new selection.
+export function selectableParts(catalog: ApiCatalog | null | undefined, kind: ApiKind): ApiPart[] {
+  return catalog?.parts.filter((p) => p.kind === kind && isReferencePart(p)) ?? [];
+}
 export function partSource(part: ApiPart): string | null {
   if (!isReferencePart(part) || typeof part.specs.source_url !== "string") return null;
   try {

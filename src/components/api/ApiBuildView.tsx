@@ -9,6 +9,8 @@ import {
   partSummary,
   partSource,
   priceLabel,
+  selectableParts,
+  isReferencePart,
   type ApiKind,
 } from "@/lib/workshop-api";
 import { ApiBudget, ApiFrame, ApiPartIcon } from "./ApiCommon";
@@ -112,6 +114,10 @@ export function ApiBuildView() {
     focus();
   };
   const disabled = busy || !!play;
+  const options = picker ? selectableParts(catalog, picker) : [];
+  const hasLegacyParts = catalog?.parts.some(
+    (p) => current.parts[p.kind] === p.id && !isReferencePart(p),
+  );
   const total =
     catalog?.parts
       .filter((p) => current.parts[p.kind] === p.id)
@@ -294,10 +300,17 @@ export function ApiBuildView() {
           title={`${API_LABELS[picker]} 선택`}
           onClose={() => setPicker(null)}
         >
+          {hasLegacyParts && (
+            <p className="fine-print">
+              기존 예시 구성은 유지됩니다. 실제 모델로 바꿀 때는 전체 부품을
+              변경하거나 서버 추천 구성 조립을 이용하세요.
+            </p>
+          )}
           <div className="picker-options">
-            {catalog?.parts
-              .filter((p) => p.kind === picker)
-              .map((p) => (
+            {!options.length && (
+              <p role="status">선택할 수 있는 실제 모델이 없어요. 백엔드 카탈로그를 확인해 주세요.</p>
+            )}
+            {options.map((p) => (
                 <div className="picker-option" key={p.id}>
                   <ApiPartIcon kind={p.kind} />
                   <div>
