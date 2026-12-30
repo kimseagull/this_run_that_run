@@ -108,7 +108,7 @@ export function ApiBudgetEditor() {
         ))}
       </div>
       <p id="api-budget-input-help" className="fine-print">
-        서버 예시 가격 기준입니다. 실제 판매 가격을 반영하지 않습니다.
+        서버 계획용 가정 가격 기준입니다. 실제 판매 가격을 반영하지 않습니다.
       </p>
       <p className="budget-feedback" role="status">
         {message}

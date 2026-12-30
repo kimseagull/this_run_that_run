@@ -49,7 +49,8 @@ def check_connections(build, chosen):
     present=set()
     if attached("outlet","ac","psu","ac"): present.add("power")
     if attached("psu","atx","board","atx"): present.add("board_power")
-    if attached("psu","eps","board","eps"): present.add("cpu_power")
+    cpu_ports=[p for p,v in devices.get("board",{}).items() if v[0]=="EPS8" and v[1]=="in"]
+    if cpu_ports and all(any(a[0]=="psu" and b==("board",p) for a,b in good) for p in cpu_ports): present.add("cpu_power")
     needed=[p for p,v in devices.get("gpu",{}).items() if v[0]=="PCIE8"]
     if needed and all(any(a[0]=="psu" and b==("gpu",p) for a,b in good) for p in needed):
         present.add("gpu_power")

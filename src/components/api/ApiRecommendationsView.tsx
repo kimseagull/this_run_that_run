@@ -9,6 +9,9 @@ import {
   money,
   object,
   partSummary,
+  partSource,
+  isReferencePart,
+  priceLabel,
   type ApiKind,
 } from "@/lib/workshop-api";
 import { ApiFrame, ApiPartIcon } from "./ApiCommon";
@@ -80,12 +83,11 @@ export function ApiRecommendationsView() {
     <ApiFrame title="AI는 어떤 컴퓨터를 추천했을까?" kind="recommendations">
       <ApiBudgetEditor />
       <p className="fine-print">
-        예산 미설정 시 200만원 기준입니다. 추천은 서버 예시 사양 점수·가격으로
-        계산하며 GenRank AI 추천과는 구분합니다.
+        실제 모델의 공개 규격 일부로 예산 내 구성을 찾습니다. 가격과 성능 점수는 계획용 가정이며 GenRank AI 답변과 구분합니다. 예산 미설정 시 200만원 기준입니다.
       </p>
       <div className="recommendation-grid">
         <section className="panel recommendation-list">
-          <h2>서버 추천 부품</h2>
+          <h2>실제 모델 참고 부품</h2>
           <input
             type="search"
             aria-label="제품 검색"
@@ -111,7 +113,7 @@ export function ApiRecommendationsView() {
                   <p>
                     {API_LABELS[p.kind]} · {partSummary(p)}
                   </p>
-                  <p className="demo-price">{money(p.price)} · 서버 예시</p>
+                  <p className="demo-price">{money(p.price)} · {priceLabel(p)}</p>
                 </div>
                 <button
                   className="soft-button"
@@ -131,13 +133,15 @@ export function ApiRecommendationsView() {
           <h2>서버 추천 근거</h2>
           {product ? (
             <>
-              <span className="tag">서버 카탈로그 예시</span>
+              <span className="tag">{isReferencePart(product) ? "제조사 공개 규격 참고" : "이전 예시 모델"}</span>
               <h3>{product.name}</h3>
               <p>{partSummary(product)}</p>
               <p>
-                서버가 CPU/GPU 예시 점수와 RAM/VRAM을 합산하고, 예산 안의 호환
-                구성을 찾았습니다. 실제 판매가·성능 측정·AI 답변이 아닙니다.
+                서버가 계획용 CPU/GPU 점수와 RAM/VRAM을 이용해 예산 내 구성을 계산합니다. 실제 판매가·성능 측정·AI 추천 순위가 아닙니다.
               </p>
+              {partSource(product) && (
+                <p><a className="text-link" href={partSource(product)!} target="_blank" rel="noreferrer">제조사 사양 원문 보기</a></p>
+              )}
               <div className="evidence-actions">
                 <button
                   className="compact-primary"

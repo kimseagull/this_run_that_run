@@ -6,6 +6,8 @@ import {
   apiRequest,
   emptyLive,
   parseCatalog,
+  matchReferenceParts,
+  partSource,
   parsePorts,
   parseReport,
   restoreLive,
@@ -125,4 +127,25 @@ it("서버 오류와 비JSON 응답에서 예시 결과를 반환하지 않는�
     "서버 API 키 미설정",
   );
   await expect(apiRequest("/api/catalog")).rejects.toThrow("JSON");
+});
+
+it("전체 실제 모델명만 GenRank 이름과 연결하고 안전한 제조사 링크만 허용한다", () => {
+  const old = parseCatalog(catalogJson).parts[0];
+  const reference = {
+    ...old,
+    id: "ref-cpu-7600",
+    name: "AMD Ryzen 5 7600",
+    specs: { catalog_type: "reference", source_url: "https://www.amd.com/" },
+  };
+  expect(matchReferenceParts([old, reference], ["AMD", "Ryzen 5", old.name])).toEqual([]);
+  expect(matchReferenceParts([old, reference], ["  AMD   RYZEN 5 7600  "])).toEqual([reference]);
+  expect(partSource(reference)).toBe("https://www.amd.com/");
+  expect(partSource({...reference, specs:{...reference.specs, source_url:"javascript:alert(1)"}})).toBeNull();
+});
+it("실제 모델 보드의 두 EPS 연결을 생성한다", () => {
+  const ports = parsePorts(portsJson);
+  ports.parts.b1.eps2 = ports.parts.b1.eps;
+  ports.parts.p2.eps2 = ports.parts.p2.eps;
+  const build = toApiBuild({...emptyLive(), parts:{board:"b1",psu:"p2"},wired:true},ports);
+  expect(build.connections.filter(c=>c.cable==="eps8").map(c=>c.target_port)).toEqual(["eps","eps2"]);
 });

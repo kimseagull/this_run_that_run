@@ -70,11 +70,11 @@ def saved_image(token:str):
     r=saved["result"]
     # 실제 사용자 입력은 XML escape, 스크립트/외부 URL/외부 폰트 없음.
     lines=["이돌저돌 | PC 구성 검증",f"부팅 시뮬레이션: {'성공' if r['boot'] else '실패'}",
-           f"본체 가격: {r['price']:,}원",f"예상 소비전력 {r['watts']}W / 권장 파워 {r['required_watts']}W",
+           f"본체 계획 가격: {r['price']:,}원",f"예상 소비전력 {r['watts']}W / 권장 파워 {r['required_watts']}W",
            f"RAM {r['ram']}GB / VRAM {r['vram']}GB",f"저장공간 {r['disk']}GB / 요청 후 잔여 {r['remaining']}GB"]
     lines += [f"{k}: {r.get('selected_parts',{}).get(k,{}).get('name',v)} ({v})" for k,v in saved["build"]["parts"].items()]
     lines += [f"{p['name']}: {'실행 가능' if p['runnable'] else '실행 조건 미충족'}" for p in r["programs"]]
-    lines += ["※ 가상 사양 기반 시뮬레이션"]
+    lines += ["※ 참고 모델·가상 검증 / 가격·성능은 계획용 가정"]
     h=76+len(lines)*37
     nodes=''.join(f'<text x="32" y="{50+i*37}" font-size="{26 if i==0 else 19}" fill="#14273f">{escape(str(line)[:120])}</text>' for i,line in enumerate(lines))
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}"><rect width="900" height="{h}" fill="#edf3fb"/>{nodes}</svg>'

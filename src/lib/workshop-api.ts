@@ -351,7 +351,15 @@ export function toApiBuild(current: LiveCurrent, ports: ApiPorts): ApiBuild {
     if (current.parts.psu) add("outlet", "ac", "psu", "ac", "ac");
     if (current.parts.psu && current.parts.board) {
       add("psu", "atx", "board", "atx", "atx24");
-      add("psu", "eps", "board", "eps", "eps8");
+      const cpuPower = Object.entries(ports.parts[current.parts.board] ?? {}).filter(
+        ([, p]) => p.connector === "EPS8" && p.direction === "in",
+      );
+      const psuCpuPower = Object.entries(ports.parts[current.parts.psu] ?? {}).filter(
+        ([, p]) => p.connector === "EPS8" && p.direction === "out",
+      );
+      cpuPower.forEach(([target], i) => {
+        if (psuCpuPower[i]) add("psu", psuCpuPower[i][0], "board", target, "eps8");
+      });
     }
     const gpu = ports.parts[current.parts.gpu ?? ""] ?? {},
       psu = ports.parts[current.parts.psu ?? ""] ?? {};
@@ -396,6 +404,24 @@ export async function checkApi(
     }),
   );
 }
+export function isReferencePart(part: ApiPart): boolean {
+  return part.specs.catalog_type === "reference";
+}
+export function partSource(part: ApiPart): string | null {
+  if (!isReferencePart(part) || typeof part.specs.source_url !== "string") return null;
+  try {
+    const url = new URL(part.specs.source_url);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+export function matchReferenceParts(parts: ApiPart[], names: string[]): ApiPart[] {
+  const normalize = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+  const entities = new Set(names.map(normalize));
+  return parts.filter((p) => isReferencePart(p) && entities.has(normalize(p.name)));
+}
+export const priceLabel = (part: ApiPart) => isReferencePart(part) ? "계획용 가정 가격" : "이전 예시 가격";
 export function partSummary(part: ApiPart) {
   const p = part.specs;
   return (
@@ -404,10 +430,12 @@ export function partSummary(part: ApiPart) {
       p.memory,
       typeof p.gb === "number" ? `${p.gb}GB` : null,
       typeof p.vram === "number" ? `VRAM ${p.vram}GB` : null,
-      typeof p.capacity === "number"
+      part.kind === "cooler" && isReferencePart(part)
+        ? typeof p.height_mm === "number" ? `높이 ${p.height_mm}mm` : null
+        : typeof p.capacity === "number"
         ? `${p.capacity}W`
         : typeof p.watts === "number"
-          ? `${p.watts}W`
+          ? `${p.watts}W${isReferencePart(part) && !(Array.isArray(p.verified_fields) && p.verified_fields.includes("watts")) ? " (추정)" : ""}`
           : null,
       p.form,
       typeof p.mm === "number" ? `${p.mm}mm` : null,

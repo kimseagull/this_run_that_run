@@ -7,7 +7,7 @@ def compare_claims(claims, chosen):
         spec=chosen.get(claim.part,{})
         actual=spec.get(claim.field)
         source_url=spec.get("source_url")
-        manufacturer=(spec.get("source_type")=="manufacturer" and isinstance(source_url,str)
+        manufacturer=((spec.get("source_type")=="manufacturer" or (spec.get("catalog_type")=="reference" and claim.field in spec.get("verified_fields", []))) and isinstance(source_url,str)
                       and urlparse(source_url).scheme=="https" and bool(urlparse(source_url).netloc))
         matches=None
         if spec and (claim.part_id is None or claim.part_id==spec.get("id")) and actual is not None:

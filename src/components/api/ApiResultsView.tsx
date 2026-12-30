@@ -95,8 +95,7 @@ export function ApiResultsView() {
             </div>
           ) : (
             <p className="fine-print">
-              서버 예시 검사에서 수정할 문제는 발견되지 않았어요. 실제 공식
-              사양은 검사 상세에서 확인해 주세요.
+              현재 시뮬레이션에 포함된 조건에서 수정할 문제는 발견되지 않았어요. 실제 부팅·성능을 보증하지 않습니다.
             </p>
           )}
           <details className="result-inspections">

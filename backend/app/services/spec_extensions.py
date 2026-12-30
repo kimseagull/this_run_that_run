@@ -51,3 +51,7 @@ LINK_TYPES = {
     "usb-a":("USBA","USBA","USB_DATA"), "usb-c-data":("USBC","USBC","USB_DATA"),
     "usb-c-charge":("USBC","USBC","USB_POWER"),
 }
+
+# Add separately sourced reference-model ports without repurposing legacy IDs.
+from app.reference_catalog import REFERENCE_PORTS
+PART_PORTS.update(REFERENCE_PORTS)

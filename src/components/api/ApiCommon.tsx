@@ -25,12 +25,10 @@ export function ApiFrame({
         <>
           <details className="demo-notice compact-notice">
             <summary>
-              <span className="api-connected">백엔드 연결됨</span> · 서버 예시
-              자료 안내
+              <span className="api-connected">백엔드 연결됨</span> · 참고 모델 및 시뮬레이션 안내
             </summary>
             <p>
-              서버의 시연용 부품·가격·프로그램 자료로 검사합니다. 실제 제품
-              사양·부팅·실행 성능을 보증하지 않습니다. 쿨러 포함 8종을 선택하며
+              실제 모델 공개 규격 일부와 이전 예시 부품을 구분하여 검사합니다. 가격·성능 점수·일부 전력은 계획용 가정이며 실제 부팅 및 실행 성능을 보증하지 않습니다. 쿨러 포함 8종을 선택하며
               내부 전원은 직접 ‘기본 배선 완료로 가정’을 확인한 뒤 반영합니다.
             </p>
           </details>
@@ -104,9 +102,9 @@ export function ApiBudget() {
         )}
       </dl>
       <details className="budget-assumptions">
-        <summary>예시 가격 · 계산 범위</summary>
+        <summary>계획용 가격 · 계산 범위</summary>
         <p>
-          서버 예시 가격 기준, 쿨러 포함 본체 8종입니다. 미선택
+          서버 계획용 가정 가격 기준, 쿨러 포함 본체 8종입니다. 미선택
           부품·주변기기·배송비는 제외합니다.
         </p>
       </details>

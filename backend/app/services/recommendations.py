@@ -1,22 +1,23 @@
-"""전체 예시 카탈로그에서 호환 구성 검색. 추천은 구성 단위로 재검사한다."""
+"""참고 또는 이전 예시 카탈로그에서 호환 구성 검색. 추천은 구성 단위로 재검사한다."""
 from math import prod
 from itertools import product
 from fastapi import HTTPException
-from app.catalog import PARTS
+from app.catalog import DEMO_PARTS
+from app.reference_catalog import REFERENCE_PARTS
 from app.schemas import Build
 from app.services.simulation import inspect
 
 MAX_COMBINATIONS=50000
 
-def combinations():
-    if prod(len(items) for items in PARTS.values())>MAX_COMBINATIONS:
+def combinations(catalog):
+    if prod(len(items) for items in catalog.values())>MAX_COMBINATIONS:
         raise HTTPException(503,"카탈로그 검색 범위 초과: 후보 사전 필터링이 필요합니다.")
-    for items in product(*PARTS.values()):
-        yield dict(zip(PARTS,[x["id"] for x in items]))
+    for items in product(*catalog.values()):
+        yield dict(zip(catalog,[x["id"] for x in items]))
 
-def recommend(budget):
+def recommend(budget, catalog_type="reference"):
     candidates=[]
-    for parts in combinations():
+    for parts in combinations(REFERENCE_PARTS if catalog_type == "reference" else DEMO_PARTS):
         build=Build(parts=parts)
         r=inspect(build)
         if r["hardware_compatible"] and r["price"]<=budget:
@@ -42,7 +43,7 @@ def alternatives(build,limit):
                 "alternatives":[],"baseline_issues":[],"missing_cables":baseline["missing_cables"]}
     rows=[]
     baseline_missing=set(baseline["missing_cables"])
-    for parts in combinations():
+    for parts in combinations(REFERENCE_PARTS if any(x.startswith("ref-") for x in build.parts.values()) else DEMO_PARTS):
         changed=[{"kind":k,"from":build.parts.get(k),"to":v} for k,v in parts.items() if build.parts.get(k)!=v]
         if not changed: continue
         candidate=build.model_copy(update={"parts":parts,"ai_claims":None})
