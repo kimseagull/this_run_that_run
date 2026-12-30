@@ -1,0 +1,187 @@
+.api-page .api-connected {
+  color: var(--success);
+  font-weight: 700;
+}
+.api-page .api-error {
+  color: var(--error);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.api-page .api-check-state {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.api-budget {
+  margin-top: 12px;
+}
+.api-budget input {
+  margin: 8px 0;
+  max-width: 240px;
+}
+.api-wiring {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+.workspace-page .api-wiring input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+.api-genrank {
+  margin-top: 24px;
+}
+.api-genrank.genrank-primary {
+  margin: 0 0 24px;
+}
+.genrank-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.genrank-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+  align-items: flex-start;
+}
+.genrank-evidence {
+  margin-top: 20px;
+}
+.genrank-answer-card {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8f6ef;
+}
+.genrank-answer-card summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--success);
+}
+.genrank-answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.genrank-citations {
+  overflow-wrap: anywhere;
+  padding-left: 20px;
+  font-size: 14px;
+}
+.api-genrank form,
+.api-load-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+.api-genrank form input,
+.api-load-form input {
+  flex: 1;
+  width: auto;
+  min-width: 100px;
+}
+.api-load-form label {
+  font-weight: 700;
+}
+.api-page .assembly-canvas .build-illustration {
+  max-height: 590px;
+}
+.api-page .parts-panel .fine-print {
+  display: block;
+}
+.api-page .configuration-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #e7ecdf;
+  border: 1px solid #d0dac6;
+  border-radius: 10px;
+}
+.api-page .configuration-strip > button {
+  border: 0;
+  padding: 0;
+}
+.api-page .configuration-strip .text-link {
+  margin-left: auto;
+}
+.api-saved-mark {
+  height: 140px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 46px;
+  letter-spacing: 4px;
+  background: #d8e2d3;
+  border-radius: 10px;
+  color: #354038;
+}
+.api-token {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.api-legacy {
+  margin-top: 24px;
+}
+.api-legacy summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+}
+.api-identity h2 {
+  margin: 4px 0 0 !important;
+}
+.api-page .configuration-featured {
+  margin-top: 14px;
+}
+.api-page .api-load-form .compact-primary {
+  flex-shrink: 0;
+}
+.api-page .result-actions {
+  margin-top: 20px;
+}
+@media (max-width: 640px) {
+  .api-page .api-check-state {
+    font-size: 14px;
+  }
+  .api-page .parts-panel:not(.is-open) > .fine-print {
+    display: none;
+  }
+  .api-genrank form,
+  .api-load-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .api-genrank form input,
+  .api-load-form input {
+    width: 100%;
+  }
+  .api-page .configuration-strip {
+    flex-wrap: wrap;
+  }
+  .api-page .configuration-strip > button {
+    flex-wrap: wrap;
+  }
+  .api-page .assembly-canvas .build-illustration {
+    height: clamp(220px, 38dvh, 350px);
+  }
+  .api-page .api-budget dd {
+    font-size: 15px;
+  }
+  .api-page .report-row .soft-button {
+    max-width: 150px;
+  }
+}

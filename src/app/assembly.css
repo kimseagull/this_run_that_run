@@ -1,0 +1,49 @@
+.assembly-canvas .build-illustration { flex: 0 0 auto; }
+.assembly-canvas { justify-content: flex-start; }
+.assembly-canvas > .workbench-instruction { margin: 0 0 14px; text-align: center; font-size: 13px; }
+.assembly-event { align-self: stretch; padding: 14px 16px; margin: 12px 0 0; border: 1px solid #cbcbb9; background: #f7f5ef; border-radius: 8px; min-height: 100px; }
+.assembly-event.is-moving { border-color: var(--accent); background: #fff1e5; }
+.assembly-event .assembly-phase { font-size: 12px; font-weight: 700; color: var(--accent); display: block; margin-bottom: 6px; }
+.assembly-event strong { display: block; font-size: 16px; line-height: 1.5; }
+.assembly-canvas .assembly-event p { margin: 4px 0 0; color: var(--foreground); font-size: 13px; line-height: 1.6; }
+.assembly-controls { display: flex; gap: 10px; align-self: stretch; margin-top: 14px; flex-wrap: wrap; }
+.assembly-controls button { flex: 1; font-size: 13px; min-height: 42px; padding: 8px 12px; }
+.assembly-controls .stop-playback { flex-basis: 100%; border: 1px solid var(--accent); color: var(--accent); }
+.part-kind-list > button.active { background: #f0dfcf; box-shadow: inset 3px 0 0 var(--accent); }
+.build-illustration .part-install { animation: part-slide-in 1.1s cubic-bezier(.18,.75,.25,1) both; }
+.build-illustration .part-install-ram { animation-name: part-drop-in; }
+.build-illustration .part-install-cpu { animation-name: part-drop-in; }
+.build-illustration .part-install-case { animation-name: case-appear; }
+.build-illustration .part-install-board { animation-name: case-appear; }
+.build-illustration .part-remove { animation: part-slide-out .7s ease-in both; pointer-events: none; }
+.build-illustration .slot-highlight { pointer-events: none; }
+.build-illustration .slot-pulse { animation: slot-glow 1s ease-in-out; }
+.build-illustration .empty-slot { opacity: .85; }
+@keyframes part-slide-in {
+  0% { opacity: 0; transform: translate(65px,-25px); }
+  35% { opacity: 1; }
+  75% { transform: translate(-4px,0); }
+  100% { opacity: 1; transform: translate(0,0); }
+}
+@keyframes part-drop-in {
+  0% { opacity: 0; transform: translate(0,-65px) scale(.94); }
+  40% { opacity: 1; }
+  80% { transform: translate(0,3px) scale(1); }
+  100% { opacity: 1; transform: translate(0,0) scale(1); }
+}
+@keyframes case-appear {
+  0% { opacity: 0; transform: scale(.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes part-slide-out {
+  0% { opacity: .85; transform: translate(0,0); }
+  100% { opacity: 0; transform: translate(60px,-45px); }
+}
+@keyframes slot-glow {
+  0%,100% { stroke-width: 4; stroke-opacity: .8; }
+  50% { stroke-width: 7; stroke-opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .build-illustration .part-install, .build-illustration .part-remove, .build-illustration .slot-pulse { animation: none; transform: none; }
+  .build-illustration .part-remove { display: none; }
+}
