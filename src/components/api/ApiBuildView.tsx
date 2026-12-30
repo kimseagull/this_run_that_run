@@ -7,6 +7,8 @@ import {
   API_LABELS,
   money,
   partSummary,
+  partSource,
+  priceLabel,
   type ApiKind,
 } from "@/lib/workshop-api";
 import { ApiBudget, ApiFrame, ApiPartIcon } from "./ApiCommon";
@@ -233,7 +235,7 @@ export function ApiBuildView() {
                     {p && (
                       <>
                         <small>{p.name}</small>
-                        <small>{money(p.price)} · 서버 예시</small>
+                        <small>{money(p.price)} · {priceLabel(p)}</small>
                       </>
                     )}
                   </div>
@@ -272,7 +274,7 @@ export function ApiBuildView() {
               {checking
                 ? "서버 검사 중"
                 : report?.hardware_compatible
-                  ? "서버 예시 호환 조건 충족"
+                  ? "서버 시뮬레이션 조건 충족"
                   : "구성 확인 필요"}
             </strong>
             <button
@@ -301,7 +303,8 @@ export function ApiBuildView() {
                   <div>
                     <h3>{p.name}</h3>
                     <p>{partSummary(p)}</p>
-                    <p>{money(p.price)} · 서버 예시 가격</p>
+                    <p>{money(p.price)} · {priceLabel(p)}</p>
+                    {partSource(p) && <a className="text-link" href={partSource(p)!} target="_blank" rel="noreferrer">제조사 사양</a>}
                   </div>
                   <button
                     className="compact-primary"
@@ -332,7 +335,7 @@ export function ApiBuildView() {
                 ))}
               </ul>
               {!report.hardware_issues.length && (
-                <p>서버 예시 호환 조건을 충족했어요.</p>
+                <p>서버 시뮬레이션 조건을 충족했어요.</p>
               )}
               <p>
                 소비전력 {report.watts}W · 25% 여유를 둔 필요 용량{" "}

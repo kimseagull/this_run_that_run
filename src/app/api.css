@@ -185,3 +185,6 @@
     max-width: 150px;
   }
 }
+
+/* Long exact model identifiers must remain readable on narrow screens. */
+.api-page .product-list h3, .api-page .evidence-panel h3, .api-page .inspection-list small, .api-page .configuration-parts dd, .picker-option h3 { overflow-wrap: anywhere; }

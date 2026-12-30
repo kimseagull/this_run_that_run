@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Query
+from typing import Literal
 from app.catalog import PARTS, PROGRAMS, CABLES
 from app.schemas import Build
 from app.services.simulation import inspect
@@ -19,14 +20,14 @@ def ports():
     return {"parts":serialize(PART_PORTS),"peripherals":serialize(PERIPHERALS),
             "outlet":{"ac":{"connector":"AC","direction":"out","protocol":"AC"}},
             "cables":{k:{"source_connector":v[0],"target_connector":v[1],"protocol":v[2]} for k,v in LINK_TYPES.items()},
-            "recommended_requirements":RECOMMENDED,"data_notice":"시연용 가상 포트/요구사양"}
+            "recommended_requirements":RECOMMENDED,"data_notice":"공개 규격 기반 일부 논리 포트 및 예시 요구사양"}
 
 @router.post('/api/check')
 def check(b:Build): return inspect(b)
 
 @router.get('/api/recommend')
-def recommend(budget:int=Query(ge=0,le=100000000)):
-    return find_build(budget)
+def recommend(budget:int=Query(ge=0,le=100000000), catalog_type:Literal["reference","demo"]="reference"):
+    return find_build(budget,catalog_type)
 
 @router.post('/api/alternatives')
 def alternatives(b:Build,limit:int=Query(default=5,ge=1,le=20)):

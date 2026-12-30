@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { apiRequest, object } from "@/lib/workshop-api";
+import { apiRequest, object, matchReferenceParts } from "@/lib/workshop-api";
+import { useApiWorkspace } from "@/stores/api-workspace";
 
 type Category = { key: string; name: string };
 type Question = { slug: string; text: string; status: string };
@@ -37,6 +38,7 @@ function safeUrl(raw: string) {
   }
 }
 export function GenRankPanel() {
+  const { catalog, choose, busy } = useApiWorkspace();
   const [query, setQuery] = useState("컴퓨터"),
     [categories, setCategories] = useState<Category[]>([]),
     [questions, setQuestions] = useState<Question[]>([]),
@@ -167,9 +169,7 @@ export function GenRankPanel() {
     >
       <h2>AI는 무엇을 추천했을까?</h2>
       <p>
-        GenRank에 수집된 질문과 AI별 실제 답변을 확인하세요. 아래 예산 구성은
-        별도의 서버 예시 카탈로그이며, 답변에 나온 브랜드를 임의의 부품 ID로
-        연결하지 않습니다.
+        GenRank에 수집된 질문과 AI별 실제 답변을 확인하세요. 예산 추천과 별개이며, 카탈로그의 전체 모델명과 정확히 일치하는 항목만 선택할 수 있습니다. 브랜드·제품군·노트북을 임의로 부품에 연결하지 않습니다.
       </p>
       <form
         onSubmit={(e) => {
@@ -270,6 +270,14 @@ export function GenRankPanel() {
                       {r.entities.map((e) => e.name).join(" · ")}
                     </p>
                   )}
+                  {matchReferenceParts(catalog?.parts ?? [], r.entities.map((e) => e.name)).map((p) => (
+                    <div className="fine-print" key={p.id}>
+                      <p>카탈로그 모델명 일치: {p.name} (호환성 별도 검사)</p>
+                      <button className="soft-button" disabled={busy} onClick={() => choose(p.kind, p.id)}>
+                        이 모델 조립 구성에 추가
+                      </button>
+                    </div>
+                  ))}
                   <details>
                     <summary>AI 답변 전문 보기</summary>
                     <p className="genrank-answer">{r.response_text}</p>

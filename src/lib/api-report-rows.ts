@@ -15,7 +15,7 @@ export function apiReportRows(r: ApiReport): ReportRow[] {
         ? "구성 불일치"
         : unknown.length
           ? "사양 미확인"
-          : "서버 예시 조건 충족",
+          : "서버 시뮬레이션 조건 충족",
       reason: [...r.hardware_issues.map((i) => i.message), r.data_notice].join(
         "\n",
       ),
@@ -53,8 +53,8 @@ export function apiReportRows(r: ApiReport): ReportRow[] {
           ? "파워 용량 부족"
           : r.power.status === "unknown"
             ? "부품 사양 미확인"
-            : "서버 예시 조건 충족",
-      reason: `서버 소비전력 ${r.watts}W · 25% 여유 필요 ${r.required_watts}W · 선택 파워 ${r.power.psu_watts ?? "미선택"}W`,
+            : "서버 시뮬레이션 조건 충족",
+      reason: `서버 소비전력 ${r.watts}W · 25% 여유 및 GPU 최소 파워 반영 ${r.required_watts}W · 선택 파워 ${r.power.psu_watts ?? "미선택"}W`,
       href: "/build",
       action: "파워 구성 수정",
     },
@@ -108,7 +108,7 @@ export function apiReportRows(r: ApiReport): ReportRow[] {
           : r.budget.within_budget === null
             ? "미설정"
             : "예산 이내",
-      reason: `서버 계산 구성 가격 ${r.price.toLocaleString("ko-KR")}원. 실제 시세가 아닌 예시 가격입니다.`,
+      reason: `서버 계산 구성 가격 ${r.price.toLocaleString("ko-KR")}원. 실제 시세가 아닌 계획용 가정 가격입니다.`,
       href: "/recommendations",
       action: "예산/추천 수정",
     },

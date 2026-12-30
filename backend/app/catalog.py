@@ -9,3 +9,8 @@ PARTS={
 'cooler':[dict(id='f1',name='예시 쿨러',sockets=['AM5','LGA1700'],capacity=150,price=40000,watts=5)]}
 PROGRAMS={'game':dict(name='예시 게임',disk=100,ram=16,vram=8,cpu=100,gpu=100), 'edit':dict(name='예시 편집 프로그램',disk=200,ram=32,vram=12,cpu=150,gpu=150)}
 CABLES=['power','display','board_power','cpu_power','gpu_power','keyboard','mouse']
+
+# Keep legacy IDs available for existing saved builds. New candidates use their own IDs.
+from app.reference_catalog import REFERENCE_PARTS
+DEMO_PARTS = PARTS
+PARTS = {kind: [*REFERENCE_PARTS[kind], *items] for kind, items in DEMO_PARTS.items()}

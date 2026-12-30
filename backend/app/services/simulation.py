@@ -1,6 +1,7 @@
 """백엔드 2 핵심 검증 엔진. 기존 응답 키와 단위를 유지한다."""
 from fastapi import HTTPException
 from app.catalog import PARTS, PROGRAMS, CABLES
+from app.reference_catalog import REFERENCE_NOTICE
 from app.services.spec_extensions import DEMO_SPEC, RECOMMENDED
 from app.services.connections import check_connections
 from app.services.ai_verification import compare_claims
@@ -19,6 +20,9 @@ def inspect(b):
         if item: chosen[kind]={**DEMO_SPEC.get(item['id'],{}),**item}
         else: issue("missing_part" if kind not in b.parts else "invalid_part",kind,f'{kind}: 부품 미장착 또는 잘못된 ID')
     c=chosen
+    reference = any(x.get("catalog_type")=="reference" for x in c.values())
+    if reference and any(x.get("catalog_type")!="reference" for x in c.values()):
+        issue("mixed_catalog","parts","실제 모델 참고 부품과 이전 예시 부품을 혼합할 수 없습니다.")
     def check(a,z,keys_a,keys_z,condition,code,msg):
         if a not in c or z not in c: return
         if any(k not in c[a] for k in keys_a) or any(k not in c[z] for k in keys_z):
@@ -38,10 +42,10 @@ def inspect(b):
     unknown_watts=[k for k in components if 'watts' not in c[k]]
     for k in unknown_watts: issue("unknown_watts",k,"소비전력 자료 없음","warning")
     watts=sum(components.values())
-    required=(watts*POWER_MARGIN_PERCENT+99)//100
+    required=max((watts*POWER_MARGIN_PERCENT+99)//100, c.get("gpu",{}).get("min_psu_watts",0))
     psu=c.get('psu',{}).get('capacity')
     if psu is not None and psu<required:
-        issue("power_capacity","psu","파워 용량 부족 (25% 여유 기준)")
+        issue("power_capacity","psu","파워 용량 부족 (25% 여유 및 GPU 제조사 최소 파워 기준)")
     price=sum(x['price'] for x in c.values())
     budget_ok=None if b.budget is None else price<=b.budget
     cable=check_connections(b,c)
@@ -98,4 +102,4 @@ def inspect(b):
             projected_remaining_gb=disk-used,free_after_install_gb=max(0,free),fits_all=disk>=used),
         actual_specs=actual,selected_parts={k:{"id":v["id"],"name":v["name"]} for k,v in c.items()},budget=dict(limit=b.budget,total=price,within_budget=budget_ok,
             remaining=None if b.budget is None else b.budget-price),
-        ai_verification=claims, ai_verification_status=ai_status, data_notice="현재 기본 카탈로그 및 확장 자료는 시연용 가상 사양입니다. 실제 부팅과 성능을 보증하지 않습니다.")
+        ai_verification=claims, ai_verification_status=ai_status, data_notice=REFERENCE_NOTICE if reference else "현재 기본 카탈로그 및 확장 자료는 시연용 가상 사양입니다. 실제 부팅과 성능을 보증하지 않습니다.")
